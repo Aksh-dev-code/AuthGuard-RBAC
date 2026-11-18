@@ -46,10 +46,7 @@ app.use("/api/questions", questionRoutes);
 
 const PORT = process.env.PORT || 5000;
 
-// Only start a listening server when this file is run directly
-// (e.g. `node server.js` or `npm run dev`). When imported by a
-// serverless entry point (e.g. Vercel's api/index.js), we just
-// export the configured Express app instead.
+
 if (require.main === module) {
     app.listen(PORT, () => {
         console.log(`Server is running on http://localhost:${PORT}`);
