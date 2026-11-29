@@ -1,0 +1,1 @@
+export { default as subjectsRoutes } from './subjectRoutes.js';
