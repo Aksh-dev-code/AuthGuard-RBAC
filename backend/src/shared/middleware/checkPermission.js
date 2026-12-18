@@ -1,15 +1,42 @@
-const { getAccess } = require("../utils/access");
 
-// Uses req.user (set by authMiddleware, already includes roles + permissions),
-// so it costs no extra database query. super_admin / admin bypass the check.
-exports.checkPermission = (resource, action) => exports.checkAnyPermission(`${resource}:${action}`);
+import { getAccess} from '../lib/access.js'
 
-// Allows the request if the caller holds ANY of the listed permissions.
-exports.checkAnyPermission = (...names) => (req, res, next) => {
+// Check a single permission
+export const checkPermission = (resource, action) =>
+    checkAnyPermission(`${resource}:${action}`);
+
+// Check whether the user has any of the listed permissions
+export const checkAnyPermission = (...names) => (req, res, next) => {
+
+    // Check authentication
     if (!req.user) {
-        return res.status(401).json({ success: false, message: "Not authenticated" });
+        return res.status(401).json({
+            success: false,
+            message: "Not authenticated"
+        });
     }
+
+    // Admin and super_admin bypass
+    const isAdmin = req.user.roles?.some(role =>
+        ["super_admin", "admin"].includes(
+            typeof role === "string" ? role : role.name
+        )
+    );
+
+    if (isAdmin) {
+        return next();
+    }
+
+    // Normal permission check
     const access = getAccess(req.user);
-    if (names.some((n) => access.has(n))) return next();
-    return res.status(403).json({ success: false, message: "Access denied" });
+
+    if (names.some(name => access.has(name))) {
+        return next();
+    }
+
+    // Permission denied
+    return res.status(403).json({
+        success: false,
+        message: "Access denied"
+    });
 };

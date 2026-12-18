@@ -1,9 +1,9 @@
-const prisma = require("../../../prisma/config");
+import prisma from "../../shared/db/config.js";
 
 // Permission names must look like "resource:ACTION", e.g. "users:CREATE"
 const PERMISSION_NAME_REGEX = /^[a-z]+:[A-Z_]+$/;
 
-exports.createPermissionController = async (req, res) => {
+export const createPermissionController = async (req, res) => {
     try {
         const { name } = req.body;
 
@@ -32,7 +32,7 @@ exports.createPermissionController = async (req, res) => {
     }
 };
 
-exports.getPermissionController = async (req, res) => {
+export const getPermissionController = async (req, res) => {
     try {
         const permissions = await prisma.permission.findMany({
             orderBy: { name: 'asc' },
@@ -44,7 +44,7 @@ exports.getPermissionController = async (req, res) => {
     }
 };
 
-exports.getPermissionByIdController = async (req, res) => {
+export const getPermissionByIdController = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         if (isNaN(id)) {
@@ -63,7 +63,7 @@ exports.getPermissionByIdController = async (req, res) => {
     }
 };
 
-exports.updatePermissionController = async (req, res) => {
+export const updatePermissionController = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         const { name } = req.body;
@@ -99,7 +99,7 @@ exports.updatePermissionController = async (req, res) => {
 
 // DELETE PERMISSION
 // DELETE /permission/:id
-exports.deletePermissionController = async (req, res) => {
+export const deletePermissionController = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         if (isNaN(id)) {

@@ -1,1 +1,1 @@
-export { default as questionRoutes } from './questionRoutes';
+export { default as questionRoutes } from './questionRoutes.js';

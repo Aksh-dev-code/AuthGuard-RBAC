@@ -1,5 +1,5 @@
-const prisma = require("../../../prisma/config");
-const { toInt } = require("../../utils/access");
+import prisma from "../../shared/db/config";
+import { toInt } from "../../shared/lib/access";
 
 const fail = (res, code, message) => res.status(code).json({ success: false, message });
 
@@ -26,7 +26,7 @@ const canReadSubject = (scope, subject) =>
 const cleanText = (v) => (typeof v === "string" ? v.trim() : "");
 
 // GET /questions?classId=&subjectId=&q=&limit=
-exports.listQuestions = async (req, res) => {
+export const listQuestions = async (req, res) => {
     try {
         const scope = req.questionScope;
         const classId = req.query.classId ? toInt(req.query.classId) : null;
@@ -71,7 +71,7 @@ exports.listQuestions = async (req, res) => {
 };
 
 // GET /questions/:id   (out of scope -> 404, so students cannot probe other classes by id)
-exports.getQuestion = async (req, res) => {
+export const getQuestion = async (req, res) => {
     try {
         const id = toInt(req.params.id);
         if (!id) return fail(res, 400, "Invalid question id");
@@ -85,7 +85,7 @@ exports.getQuestion = async (req, res) => {
 };
 
 // POST /questions { subjectId, text }
-exports.createQuestion = async (req, res) => {
+export const createQuestion = async (req, res) => {
     try {
         const subjectId = toInt(req.body.subjectId);
         const text = cleanText(req.body.text);
@@ -107,7 +107,7 @@ exports.createQuestion = async (req, res) => {
 };
 
 // PUT /questions/:id { text }
-exports.updateQuestion = async (req, res) => {
+export const updateQuestion = async (req, res) => {
     try {
         const id = toInt(req.params.id);
         const text = cleanText(req.body.text);
@@ -127,7 +127,7 @@ exports.updateQuestion = async (req, res) => {
 };
 
 // DELETE /questions/:id
-exports.deleteQuestion = async (req, res) => {
+export const deleteQuestion = async (req, res) => {
     try {
         const id = toInt(req.params.id);
         if (!id) return fail(res, 400, "Invalid question id");

@@ -1,5 +1,5 @@
-const prisma = require("../../../prisma/config");
-const { getAccess, getTeacherAssignments, getStudentClassId } = require("../../utils/access");
+import prisma from "../../shared/db/config";
+import { getAccess,getStudentClassId,getTeacherAssignments } from "../../shared/lib/access";
 
 // Attaches req.questionScope:
 //   { type: "all" }                              questions:READ (centre admin, super admin)
@@ -7,7 +7,7 @@ const { getAccess, getTeacherAssignments, getStudentClassId } = require("../../u
 //   { type: "own", classId, subjectIds }         questions:READ_OWN_CLASS (student: own class only)
 // Write access is derived from the same scope: only "all" and "assigned"
 // scopes can write, and "assigned" only inside their own subjects.
-exports.resolveQuestionScope = async (req, res, next) => {
+export const resolveQuestionScope = async (req, res, next) => {
     try {
         const access = getAccess(req.user);
 
@@ -15,6 +15,7 @@ exports.resolveQuestionScope = async (req, res, next) => {
             req.questionScope = { type: "all" };
             return next();
         }
+        
 
         if (access.has("questions:READ_ASSIGNED")) {
             const { subjectIds, classIds } = await getTeacherAssignments(req.user.id);

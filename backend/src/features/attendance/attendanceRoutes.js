@@ -1,9 +1,8 @@
-const express = require("express");
-const { authMiddleware } = require("../../middleware/authMiddleware");
-const { checkPermission } = require("../../middleware/checkPermission");
-const { resolveAttendanceScope } = require("../../middleware/attendanceScope");
-const c = require("../../controllers/attendanceController");
-
+import express from 'express';
+import { authMiddleware } from '../../shared/middleware/authMiddleware.js';
+import { checkPermission } from '../../shared/middleware/checkPermission.js';
+import { resolveAttendanceScope } from '../attendance/attendanceScope.js';
+import c  from "../attendance/attendanceController.js";
 const router = express.Router();
 
 // Reads: the scope middleware decides what each caller may see (and 403s if they have no attendance permission).
@@ -17,4 +16,5 @@ router.delete("/bulk", ...write, c.bulkUndo);
 router.post("/", ...write, c.markAttendance);
 router.delete("/", ...write, c.clearAttendance);
 
-module.exports = router;
+
+export default router;

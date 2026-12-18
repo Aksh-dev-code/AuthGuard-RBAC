@@ -1,12 +1,12 @@
-const prisma = require("../../../prisma/config");
-const { getAccess, getTeacherAssignments } = require("../../utils/access");
+import prisma from "../../shared/db/config.js";
+import { getAccess,getTeacherAssignments } from "../../shared/lib/access.js";
 
 // Attaches req.attendanceScope (decided by PERMISSIONS, not role names):
 //   { type: "all" }                                  attendance:READ  (centre admin, super admin)
 //   { type: "assigned", classIds, studentIds }       attendance:READ_ASSIGNED (teacher)
 //        teacher -> their subjects -> those classes -> enrolled students
 //   { type: "own", studentId }                       attendance:READ_OWN (student)
-exports.resolveAttendanceScope = async (req, res, next) => {
+export const resolveAttendanceScope = async (req, res, next) => {
     try {
         const access = getAccess(req.user);
 

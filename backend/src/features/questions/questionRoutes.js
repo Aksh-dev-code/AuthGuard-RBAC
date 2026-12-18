@@ -1,9 +1,8 @@
-const express = require("express");
-const { authMiddleware } = require("../../middleware/authMiddleware");
-const { checkPermission } = require("../../middleware/checkPermission");
-const { resolveQuestionScope } = require("../../middleware/questionScope");
-const c = require("../../controllers/questionController");
-
+import express from 'express';
+import { authMiddleware } from "../../shared/middleware/authMiddleware";
+import { checkPermission } from "../../shared/middleware/checkPermission";
+import { resolveQuestionScope } from "../questions/questionScope";
+import c from "../questions/questionController";
 const router = express.Router();
 
 router.get("/", authMiddleware, resolveQuestionScope, c.listQuestions);
@@ -14,4 +13,4 @@ router.post("/", authMiddleware, checkPermission("questions", "CREATE"), resolve
 router.put("/:id", authMiddleware, checkPermission("questions", "UPDATE"), resolveQuestionScope, c.updateQuestion);
 router.delete("/:id", authMiddleware, checkPermission("questions", "DELETE"), resolveQuestionScope, c.deleteQuestion);
 
-module.exports = router;
+export default router;

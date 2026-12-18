@@ -1,6 +1,6 @@
-const prisma = require("../../../prisma/config");
-const { getAccess, toInt } = require("../../utils/access");
-const { todayISO, isISODate, toDate } = require("../../utils/dates");
+import prisma from "../../shared/db/config.js";
+import { getAccess, toInt } from "../../shared/lib/access.js";
+import { todayISO, isISODate, toDate } from  "../../shared/lib/dates.js";
 
 const STATUSES = ["PRESENT", "LATE", "ABSENT"];
 const fail = (res, code, message) => res.status(code).json({ success: false, message });
@@ -33,7 +33,7 @@ function readDate(res, value, { allowFuture = false } = {}) {
 }
 
 // GET /attendance/roster?classId=&date=   -> class roster with that day's attendance
-exports.getRoster = async (req, res) => {
+export const getRoster = async (req, res) => {
     try {
         const scope = req.attendanceScope;
         const classId = toInt(req.query.classId);
@@ -113,7 +113,7 @@ async function resolveWritableStudent(req, res, studentId) {
 }
 
 // POST /attendance  { studentId, date?, status }   (one tap; idempotent per student+day)
-exports.markAttendance = async (req, res) => {
+export const markAttendance = async (req, res) => {
     try {
         const studentId = toInt(req.body.studentId);
         const { status } = req.body;
@@ -155,7 +155,7 @@ exports.markAttendance = async (req, res) => {
 };
 
 // DELETE /attendance?studentId=&date=   (tap the active status again = clear)
-exports.clearAttendance = async (req, res) => {
+export const clearAttendance = async (req, res) => {
     try {
         const studentId = toInt(req.query.studentId);
         if (!studentId) return fail(res, 400, "studentId is required");
@@ -176,7 +176,7 @@ exports.clearAttendance = async (req, res) => {
 
 // POST /attendance/bulk  { classId, date?, status? = PRESENT }
 // Fills ONLY unmarked students, so exceptions already marked Late/Absent are never overwritten.
-exports.bulkMark = async (req, res) => {
+export const bulkMark = async (req, res) => {
     try {
         const scope = req.attendanceScope;
         const classId = toInt(req.body.classId);
@@ -219,7 +219,7 @@ exports.bulkMark = async (req, res) => {
 };
 
 // DELETE /attendance/bulk  { classId, date, studentIds }   (undo of "mark all present")
-exports.bulkUndo = async (req, res) => {
+export const bulkUndo = async (req, res) => {
     try {
         const scope = req.attendanceScope;
         const classId = toInt(req.body.classId);
@@ -239,8 +239,8 @@ exports.bulkUndo = async (req, res) => {
     }
 };
 
-// GET /attendance?studentId=&classId=&from=&to=&limit=   (history, auto-scoped)
-exports.getAttendance = async (req, res) => {
+
+export const getAttendance = async (req, res) => {
     try {
         const scope = req.attendanceScope;
         const where = {};

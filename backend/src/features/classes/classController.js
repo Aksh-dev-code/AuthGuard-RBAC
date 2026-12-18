@@ -1,6 +1,6 @@
-const prisma = require("../../../prisma/config");
-const { getAccess, getTeacherAssignments, getStudentClassId, toInt } = require("../../utils/access");
-const { todayISO, isISODate, toDate } = require("../../utils/dates");
+import prisma from "../../shared/db/config.js";
+import { getAccess,getTeacherAssignments,getStudentClassId,toInt } from "../../shared/lib/access.js";
+import { todayISO,isISODate,toDate } from "../../shared/lib/dates.js";
 
 const fail = (res, code, message) => res.status(code).json({ success: false, message });
 
@@ -22,7 +22,7 @@ async function classScope(req) {
 const allowed = (scope, id) => scope.type === "all" || scope.classIds.includes(id);
 
 // GET /classes?date=   cards: student count + that day's attendance (staff only)
-exports.listClasses = async (req, res) => {
+export const listClasses = async (req, res) => {
     try {
         const scope = await classScope(req);
         if (!scope) return fail(res, 403, "Access denied");
@@ -74,7 +74,7 @@ exports.listClasses = async (req, res) => {
 };
 
 // GET /classes/:id
-exports.getClass = async (req, res) => {
+export const getClass = async (req, res) => {
     try {
         const id = toInt(req.params.id);
         const scope = await classScope(req);
@@ -98,7 +98,7 @@ exports.getClass = async (req, res) => {
 };
 
 // GET /classes/:id/students   (staff only: admin, or the teacher of that class)
-exports.getClassStudents = async (req, res) => {
+export const getClassStudents = async (req, res) => {
     try {
         const id = toInt(req.params.id);
         const scope = await classScope(req);
@@ -121,7 +121,7 @@ exports.getClassStudents = async (req, res) => {
 const cleanName = (v) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ") : "");
 
 // POST /classes { name }
-exports.createClass = async (req, res) => {
+export const createClass = async (req, res) => {
     try {
         const name = cleanName(req.body.name);
         if (name.length < 2 || name.length > 60) return fail(res, 400, "Class name must be 2-60 characters");
@@ -135,7 +135,7 @@ exports.createClass = async (req, res) => {
 };
 
 // PUT /classes/:id { name }
-exports.updateClass = async (req, res) => {
+export const updateClass = async (req, res) => {
     try {
         const id = toInt(req.params.id);
         const name = cleanName(req.body.name);
@@ -152,7 +152,7 @@ exports.updateClass = async (req, res) => {
 };
 
 // DELETE /classes/:id   (removes its subjects + questions + enrollments; attendance history is kept)
-exports.deleteClass = async (req, res) => {
+export const deleteClass = async (req, res) => {
     try {
         const id = toInt(req.params.id);
         if (!id) return fail(res, 400, "Invalid class id");

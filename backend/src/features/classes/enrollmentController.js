@@ -1,5 +1,5 @@
-const prisma = require("../../../prisma/config");
-const { toInt } = require("../../utils/access");
+import prisma from "../../shared/db/config";
+import { toInt } from "../../shared/lib/access";
 
 const fail = (res, code, message) => res.status(code).json({ success: false, message });
 
@@ -7,7 +7,7 @@ const isStudent = (userId) =>
     prisma.user.findFirst({ where: { id: userId, roles: { some: { role: { name: "student" } } } } });
 
 // GET /enrollments  -> every student with their class (or null)
-exports.listEnrollments = async (req, res) => {
+export const listEnrollments = async (req, res) => {
     try {
         const students = await prisma.user.findMany({
             where: { roles: { some: { role: { name: "student" } } } },
@@ -36,7 +36,7 @@ exports.listEnrollments = async (req, res) => {
 };
 
 // POST /enrollments { classId, studentId }   (409 if already in ANOTHER class: use PUT to move)
-exports.enroll = async (req, res) => {
+export const enroll = async (req, res) => {
     try {
         const classId = toInt(req.body.classId);
         const studentId = toInt(req.body.studentId);
@@ -61,7 +61,7 @@ exports.enroll = async (req, res) => {
 };
 
 // PUT /enrollments/:studentId { classId }   enrol OR move (one atomic step)
-exports.moveStudent = async (req, res) => {
+export const moveStudent = async (req, res) => {
     try {
         const studentId = toInt(req.params.studentId);
         const classId = toInt(req.body.classId);
@@ -89,7 +89,7 @@ exports.moveStudent = async (req, res) => {
 };
 
 // DELETE /enrollments/:studentId   (returns previousClassId so the UI can offer Undo)
-exports.unenroll = async (req, res) => {
+export const unenroll = async (req, res) => {
     try {
         const studentId = toInt(req.params.studentId);
         if (!studentId) return fail(res, 400, "Invalid student id");

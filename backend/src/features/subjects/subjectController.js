@@ -1,5 +1,5 @@
-const prisma = require("../../../prisma/config");
-const { getAccess, getTeacherAssignments, getStudentClassId, toInt } = require("../../utils/access");
+import prisma from "../../shared/db/config";
+import { getAccess,getTeacherAssignments,getStudentClassId,toInt } from "../../shared/lib/access";
 
 const fail = (res, code, message) => res.status(code).json({ success: false, message });
 const cleanName = (v) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ") : "");
@@ -19,7 +19,7 @@ const shape = (s) => ({
 });
 
 // GET /subjects?classId=   scoped: all | teacher's own subjects | student's own class
-exports.listSubjects = async (req, res) => {
+export const listSubjects = async (req, res) => {
     try {
         const a = getAccess(req.user);
         const classId = req.query.classId ? toInt(req.query.classId) : null;
@@ -52,7 +52,7 @@ exports.listSubjects = async (req, res) => {
 };
 
 // POST /subjects { classId, name }
-exports.createSubject = async (req, res) => {
+export const createSubject = async (req, res) => {
     try {
         const classId = toInt(req.body.classId);
         const name = cleanName(req.body.name);
@@ -70,7 +70,7 @@ exports.createSubject = async (req, res) => {
 };
 
 // PUT /subjects/:id { name }
-exports.updateSubject = async (req, res) => {
+export const updateSubject = async (req, res) => {
     try {
         const id = toInt(req.params.id);
         const name = cleanName(req.body.name);
@@ -87,7 +87,7 @@ exports.updateSubject = async (req, res) => {
 };
 
 // DELETE /subjects/:id   (its questions go with it)
-exports.deleteSubject = async (req, res) => {
+export const deleteSubject = async (req, res) => {
     try {
         const id = toInt(req.params.id);
         if (!id) return fail(res, 400, "Invalid subject id");
@@ -101,7 +101,7 @@ exports.deleteSubject = async (req, res) => {
 };
 
 // POST /subjects/:id/teachers { teacherId }
-exports.assignTeacher = async (req, res) => {
+export const assignTeacher = async (req, res) => {
     try {
         const subjectId = toInt(req.params.id);
         const teacherId = toInt(req.body.teacherId);
@@ -127,7 +127,7 @@ exports.assignTeacher = async (req, res) => {
 };
 
 // DELETE /subjects/:id/teachers/:teacherId
-exports.unassignTeacher = async (req, res) => {
+export const unassignTeacher = async (req, res) => {
     try {
         const subjectId = toInt(req.params.id);
         const teacherId = toInt(req.params.teacherId);

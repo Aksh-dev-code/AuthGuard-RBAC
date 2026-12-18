@@ -1,1 +1,1 @@
-export {default as attendanceRoutes } from './attendanceRoutes'
+export {default as attendanceRoutes } from './attendanceRoutes.js'

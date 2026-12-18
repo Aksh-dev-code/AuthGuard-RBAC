@@ -1,15 +1,17 @@
-const express = require("express");
+import express from "express";
 
-const { authMiddleware } = require("../../middleware/authMiddleware");
-const { checkPermission } = require("../../middleware/checkPermission");
+import{ authMiddleware } from "../../shared/middleware/authMiddleware.js";
+import { checkPermission } from "../../shared/middleware/checkPermission.js";
 
-const {
+import {
     roleCreateController,
     roleGetController,
     roleGetByIdController,
     updateRoleController,
     roleDeleteController,
-} = require("../../controllers/roleControllers");
+} from "../rbac/roleControllers.js";
+
+import { defaults } from "pg";
 
 const router = express.Router();
 
@@ -28,4 +30,4 @@ router.put("/:id", authMiddleware, checkPermission("roles", "UPDATE"), updateRol
 // Delete role
 router.delete("/:id", authMiddleware, checkPermission("roles", "DELETE"), roleDeleteController);
 
-module.exports = router;
+export default router;

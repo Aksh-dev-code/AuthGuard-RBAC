@@ -1,7 +1,7 @@
-const express = require("express");
-const { authMiddleware } = require("../../middleware/authMiddleware");
-const { checkPermission } = require("../../middleware/checkPermission");
-const c = require("../../controllers/subjectController");
+import express from 'express';
+import { authMiddleware } from '../../shared/middleware/authMiddleware';
+import { checkPermission } from '../../shared/middleware/checkPermission';
+import c from '../subjects/subjectController';
 
 const router = express.Router();
 
@@ -12,4 +12,4 @@ router.delete("/:id", authMiddleware, checkPermission("subjects", "DELETE"), c.d
 router.post("/:id/teachers", authMiddleware, checkPermission("subjects", "UPDATE"), c.assignTeacher);
 router.delete("/:id/teachers/:teacherId", authMiddleware, checkPermission("subjects", "UPDATE"), c.unassignTeacher);
 
-module.exports = router;
+export default router;

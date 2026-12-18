@@ -1,7 +1,7 @@
-const express = require("express");
-const { authMiddleware } = require("../../middleware/authMiddleware");
-const { checkPermission, checkAnyPermission } = require("../../middleware/checkPermission");
-const c = require("../../controllers/classController");
+import express from 'express';
+import { authMiddleware } from '../../shared/middleware/authMiddleware';
+import { checkAnyPermission,checkPermission } from '../../shared/middleware/checkPermission';
+import c from '../classes/classController';
 
 const router = express.Router();
 const read = checkAnyPermission("classes:READ", "classes:READ_ASSIGNED", "classes:READ_OWN");
@@ -13,4 +13,4 @@ router.post("/", authMiddleware, checkPermission("classes", "CREATE"), c.createC
 router.put("/:id", authMiddleware, checkPermission("classes", "UPDATE"), c.updateClass);
 router.delete("/:id", authMiddleware, checkPermission("classes", "DELETE"), c.deleteClass);
 
-module.exports = router;
+export default router;

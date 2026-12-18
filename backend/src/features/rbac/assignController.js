@@ -1,5 +1,4 @@
-const prisma = require("../../../prisma/config");
-
+import prisma from "../../shared/db/config";
 const assignPermissionToRole = async (req, res) => {
   try {
     const { roleId, permissionId } = req.body;
@@ -242,7 +241,7 @@ const removeRoleFromUser = async (req, res) => {
 };
 
 
-module.exports = {
+export {
   assignPermissionToRole,
   assignRoleToUser,
   removePermissionFromRole,

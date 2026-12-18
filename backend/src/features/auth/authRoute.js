@@ -1,13 +1,14 @@
-const express = require("express");
 
-const { authMiddleware } = require("../../middleware/authMiddleware");
+import express from 'express';
 
-const {
+import { authMiddleware } from "../../shared/middleware/authMiddleware.js";
+
+import {
     loginController,
     registerController,
     getMe,
     updateMe
-} = require("../../controllers/authController");
+} from "../auth/authController.js";
 
 const router = express.Router();
 
@@ -19,4 +20,4 @@ router.get("/me", authMiddleware, getMe); // get logged in user data
 
 router.put("/me", authMiddleware, updateMe); // update logged in user data
 
-module.exports = router;
+export default router;

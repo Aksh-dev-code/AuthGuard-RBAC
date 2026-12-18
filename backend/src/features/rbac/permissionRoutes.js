@@ -1,13 +1,13 @@
-const express = require('express');
-const { authMiddleware } = require('../../middleware/authMiddleware');
-const { checkPermission } = require('../../middleware/checkPermission');
-const {
+import express from 'express';
+import {authMiddleware} from '../../shared/middleware/authMiddleware.js';
+import { checkAnyPermission } from '../../shared/middleware/checkPermission.js';
+import {
     createPermissionController,
     getPermissionController,
     getPermissionByIdController,
     updatePermissionController,
     deletePermissionController,
-} = require('../../controllers/permissionController');
+} from '../rbac/permissionController.js'
 
 const router = express.Router();
 
@@ -17,4 +17,4 @@ router.get('/:id', authMiddleware, checkPermission('permissions', 'READ'), getPe
 router.put('/:id', authMiddleware, checkPermission('permissions', 'UPDATE'), updatePermissionController);
 router.delete('/:id', authMiddleware, checkPermission('permissions', 'DELETE'), deletePermissionController);
 
-module.exports = router;
+export default router;

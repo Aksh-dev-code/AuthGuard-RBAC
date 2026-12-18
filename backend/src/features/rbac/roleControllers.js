@@ -1,9 +1,9 @@
 
-const prisma = require("../../../prisma/config");
+import prisma from "../../shared/db/config.js";
 // CREATE ROLE
 // POST /api/roles
 
-exports.roleCreateController = async (req, res) => {
+export const roleCreateController = async (req, res) => {
     try {
         const { name, permissions } = req.body;
 
@@ -115,7 +115,7 @@ exports.roleCreateController = async (req, res) => {
 // GET ALL ROLES
 // GET /api/roles
 // =====================================================
-exports.roleGetController = async (req, res) => {
+export const roleGetController = async (req, res) => {
     try {
         const roles = await prisma.role.findMany({
             include: {
@@ -152,7 +152,7 @@ exports.roleGetController = async (req, res) => {
 // GET ROLE BY ID
 // GET /api/roles/:id
 // =====================================================
-exports.roleGetByIdController = async (req, res) => {
+export const roleGetByIdController = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
 
@@ -219,7 +219,7 @@ exports.roleGetByIdController = async (req, res) => {
 // UPDATE ROLE
 // PUT /api/roles/:id
 // =====================================================
-exports.updateRoleController = async (req, res) => {
+export const updateRoleController = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         const { name, permissions } = req.body;
@@ -372,7 +372,7 @@ exports.updateRoleController = async (req, res) => {
 // DELETE ROLE
 // DELETE /api/roles/:id
 
-exports.roleDeleteController = async (req, res) => {
+export const roleDeleteController = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
 

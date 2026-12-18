@@ -1,13 +1,13 @@
 // Assign role to user and permission to role
-const express = require('express');
-const { authMiddleware } = require('../middleware/authMiddleware');
-const { checkPermission } = require('../middleware/checkPermission');
-const {
+import express from "express";
+import {authMiddleware} from '../../shared/middleware/authMiddleware';
+import { checkPermission } from "../../shared/middleware/checkPermission";
+import {
     assignRoleToUser,
     removeRoleFromUser,
     assignPermissionToRole,
     removePermissionFromRole,
-} = require('../controllers/assignController');
+} from ('../rbac/assignController');
 
 const router = express.Router();
 
@@ -19,4 +19,4 @@ router.delete('/user-role', authMiddleware, checkPermission('users', 'UPDATE'), 
 router.post('/role-permission', authMiddleware, checkPermission('roles', 'UPDATE'), assignPermissionToRole);
 router.delete('/role-permission', authMiddleware, checkPermission('roles', 'UPDATE'), removePermissionFromRole);
 
-module.exports = router;
+export default router;

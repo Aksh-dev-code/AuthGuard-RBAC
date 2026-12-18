@@ -1,5 +1,4 @@
-const prisma = require("../../../prisma/config");
-
+import prisma from "../../shared/db/config";
 const SAFE_USER_SELECT = {
     id: true,
     name: true,
@@ -25,7 +24,7 @@ function toSafeUser(user) {
 }
 
 // GET /users
-exports.getUsersController = async (req, res) => {
+export const getUsersController = async (req, res) => {
     try {
         const users = await prisma.user.findMany({
             select: SAFE_USER_SELECT,
@@ -44,7 +43,7 @@ exports.getUsersController = async (req, res) => {
 };
 
 // GET /users/:id
-exports.getUserByIdController = async (req, res) => {
+export const getUserByIdController = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         if (isNaN(id)) {
@@ -68,7 +67,7 @@ exports.getUserByIdController = async (req, res) => {
 };
 
 // PUT /users/:id  (admin update: name, email, status — never password here)
-exports.updateUserController = async (req, res) => {
+export const updateUserController = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         const { name, email, status } = req.body;
@@ -106,7 +105,7 @@ exports.updateUserController = async (req, res) => {
 };
 
 // DELETE /users/:id
-exports.deleteUserController = async (req, res) => {
+export const deleteUserController = async (req, res) => {
     try {
         const id = parseInt(req.params.id, 10);
         if (isNaN(id)) {

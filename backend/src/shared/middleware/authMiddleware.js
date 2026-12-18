@@ -1,7 +1,8 @@
-const jwt = require('jsonwebtoken');
-const prisma = require('../../prisma/config');
+import jwt from "jsonwebtoken";
+import prisma from "../db/config.js";
 
-exports.authMiddleware = async (req, res, next) => {
+
+export const authMiddleware = async (req, res, next) => {
     try {
         const authHeader = req.headers.authorization;
         if (!authHeader || !authHeader.startsWith('Bearer ')) {

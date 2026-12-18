@@ -1,19 +1,25 @@
-require("dotenv").config();
+import 'dotenv/config';
 
-const express = require("express");
-const cors = require("cors");
 
-const authRoutes = require("./src/routes/authRoute.js");
-const roleRoutes = require("./src/routes/roleRoutes.js");
-const permissionRoutes = require("./src/routes/permissionRoutes.js");
-const assignRoutes = require("./src/routes/assignRoutes.js");
-const userRoutes = require("./src/routes/userRoutes.js");
-const attendanceRoutes = require("./src/routes/attendanceRoutes.js");
-const classRoutes = require("./src/routes/classRoutes.js");
-const enrollmentRoutes = require("./src/routes/enrollmentRoutes.js");
-const subjectRoutes = require("./src/routes/subjectRoutes.js");
-const questionRoutes = require("./src/routes/questionRoutes.js");
+import express from 'express';
+import cors from 'cors';
 
+import {authRoutes} from "./src/features/auth/index.js";
+import {roleRoutes} from "./src/features/rbac/index.js";
+import {permissionRoutes} from "./src/features/rbac/index.js";
+import {assignRoutes} from "./src/features/rbac/index.js";
+
+import {userRoutes} from "./src/features/users/index.js";
+
+import {attendanceRoutes} from "./src/features/attendance/index.js";
+
+import {classRoutes } from "./src/features/classes/index.js";
+
+import {enrollmentRoutes} from "./src/features/classes/index.js";
+
+import {subjectRoutes} from "./src/features/subjects/index.js"
+
+import {questionRoutes} from "./src/features/questions/index.js";
 
 const app = express();
 
@@ -53,4 +59,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = app;
+export default app;

@@ -1,10 +1,10 @@
-const prisma = require("../db/config");
+import prisma from "../db/config.js";
 
 const ADMIN_ROLES = ["super_admin", "admin"];
 
 // req.user is loaded by authMiddleware with roles -> role -> permissions,
 // so no extra database query is needed to know what the caller may do.
-exports.getAccess = (user) => {
+export const getAccess = (user) => {
     const roleNames = user.roles.map((ur) => ur.role.name);
     const permissions = new Set();
     for (const ur of user.roles) {
@@ -19,7 +19,7 @@ exports.getAccess = (user) => {
 };
 
 // teacher -> their subjects -> (subjectIds, classIds)
-exports.getTeacherAssignments = async (teacherId) => {
+export const getTeacherAssignments = async (teacherId) => {
     const rows = await prisma.teacherSubject.findMany({
         where: { teacherId },
         select: { subject: { select: { id: true, classId: true } } },
@@ -31,12 +31,14 @@ exports.getTeacherAssignments = async (teacherId) => {
 };
 
 // the one class a student is enrolled in (or null)
-exports.getStudentClassId = async (studentId) => {
+export const getStudentClassId = async (studentId) => {
     const e = await prisma.enrollment.findUnique({ where: { studentId } });
     return e ? e.classId : null;
 };
 
-exports.toInt = (v) => {
+const toInt = (v) => {
     const n = Number(v);
     return Number.isInteger(n) && n > 0 ? n : null;
 };
+
+export { toInt };

@@ -1,8 +1,8 @@
-require("dotenv/config");
+import "dotenv/config";
 
-const { PrismaClient } = require("@prisma/client");
-const { PrismaPg } = require("@prisma/adapter-pg");
-const bcrypt = require("bcryptjs");
+import { PrismaClient } from "@prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
+import bcrypt from "bcryptjs";
 
 const adapter = new PrismaPg({
     connectionString: process.env.DATABASE_URL,

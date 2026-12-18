@@ -1,6 +1,6 @@
-const prisma = require('../../../prisma/config');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
+import prisma from '../../shared/db/config.js';
+import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 const DEFAULT_ROLE_NAME = 'student';
 
@@ -24,7 +24,7 @@ function toSafeUser(user) {
     };
 }
 
-exports.getMe = async (req, res) => {
+export const getMe = async (req, res) => {
     try {
         // req.user is attached by authMiddleware and already includes roles->role
         res.json({ success: true, user: toSafeUser(req.user) });
@@ -34,7 +34,7 @@ exports.getMe = async (req, res) => {
     }
 };
 
-exports.updateMe = async (req, res) => {
+export const updateMe = async (req, res) => {
     try {
         const { id } = req.user;
         const { name, email, password } = req.body;
@@ -64,7 +64,7 @@ exports.updateMe = async (req, res) => {
     }
 };
 
-exports.loginController = async (req, res) => {
+export const loginController = async (req, res) => {
     try {
         const { email, password } = req.body;
         if (!email || !password) {
@@ -97,7 +97,7 @@ exports.loginController = async (req, res) => {
     }
 };
 
-exports.registerController = async (req, res) => {
+export const registerController = async (req, res) => {
     try {
         const { name, email, password } = req.body;
         if (!name || !email || !password) {

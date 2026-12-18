@@ -1,12 +1,12 @@
-const express = require('express');
-const { authMiddleware } = require('../../middleware/authMiddleware');
-const { checkPermission } = require('../../middleware/checkPermission');
-const {
+import express from 'express';
+import { authMiddleware } from '../../shared/middleware/authMiddleware';
+import { checkPermission } from '../../shared/middleware/checkPermission';
+import {
     getUsersController,
     getUserByIdController,
     updateUserController,
     deleteUserController,
-} = require('../../controllers/userController');
+} from ('../users/userController');
 
 const router = express.Router();
 
@@ -15,4 +15,4 @@ router.get('/:id', authMiddleware, checkPermission('users', 'READ'), getUserById
 router.put('/:id', authMiddleware, checkPermission('users', 'UPDATE'), updateUserController);
 router.delete('/:id', authMiddleware, checkPermission('users', 'DELETE'), deleteUserController);
 
-module.exports = router;
+export default router;
