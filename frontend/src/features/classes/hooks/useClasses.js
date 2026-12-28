@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import api, { getErrorMessage } from "../api/client";
+import api, { getErrorMessage } from "../../../shared/api/client";
 
 // Classes the signed-in user may see (the server decides: all / assigned / own).
 export function useClasses(enabled = true) {

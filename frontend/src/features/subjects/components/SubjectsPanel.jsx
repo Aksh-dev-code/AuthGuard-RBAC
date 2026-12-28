@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { BookOpen, Pencil, Plus, Trash2, X } from "lucide-react";
-import api, { getErrorMessage } from "../api/client";
-import { useAuth } from "../context/AuthContext";
-import { useToast } from "../context/ToastContext";
-import { SkeletonList } from "./Skeleton";
-import EmptyState from "./EmptyState";
-import ErrorState from "./ErrorState";
-import ConfirmModal from "./ConfirmModal";
+import api, { getErrorMessage } from "../../../shared/api/client";
+import { useAuth } from "../../auth/AuthContext";
+import { useToast } from "../../../shared/context/ToastContext";
+import { SkeletonList } from "../../../shared/components/Skeleton";
+import EmptyState from "../../../shared/components/EmptyState";
+import ErrorState from "../../../shared/components/ErrorState";
+import ConfirmModal from "../../../shared/components/ConfirmModal";
 
 // Subjects of ONE class: add / rename / delete subjects and assign teachers.
 export default function SubjectsPanel({ classId }) {

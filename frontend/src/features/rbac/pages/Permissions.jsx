@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Plus, RefreshCw, KeyRound, Pencil, Trash2 } from "lucide-react";
-import api, { getErrorMessage } from "../api/client";
-import PageHeader from "../components/PageHeader";
-import { useAuth } from "../context/AuthContext";
+import api, { getErrorMessage } from "../../../shared/api/client";
+import PageHeader from "../../../shared/components/PageHeader";
+import { useAuth } from "../../auth/AuthContext";
 
 const emptyForm = { id: null, name: "" };
 

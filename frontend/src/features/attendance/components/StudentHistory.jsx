@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { CalendarCheck } from "lucide-react";
-import api, { getErrorMessage } from "../api/client";
-import { formatDay } from "../utils/dates";
+import api, { getErrorMessage } from "../../../shared/api/client";
+import { formatDay } from "../../../shared/utils/dates";
 import { StatusChip } from "./StatusButtons";
-import { SkeletonList } from "./Skeleton";
-import EmptyState from "./EmptyState";
-import ErrorState from "./ErrorState";
+import { SkeletonList } from "../../../shared/components/Skeleton";
+import EmptyState from "../../../shared/components/EmptyState";
+import ErrorState from "../../../shared/components/ErrorState";
 
 // A student's own attendance (the server only ever returns their own rows).
 export default function StudentHistory() {

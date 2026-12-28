@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Plus, School } from "lucide-react";
-import PageHeader from "../components/PageHeader";
+import PageHeader from "../../../shared/components/PageHeader";
 import ClassCard from "../components/ClassCard";
-import EmptyState from "../components/EmptyState";
-import ErrorState from "../components/ErrorState";
-import { SkeletonList } from "../components/Skeleton";
-import api, { getErrorMessage } from "../api/client";
-import { useAuth } from "../context/AuthContext";
-import { useToast } from "../context/ToastContext";
+import EmptyState from "../../../shared/components/EmptyState";
+import ErrorState from "../../../shared/components/ErrorState";
+import { SkeletonList } from "../../../shared/components/Skeleton";
+import api, { getErrorMessage } from "../../../shared/api/client";
+import { useAuth } from "../../auth/AuthContext";
+import { useToast } from "../../../shared/context/ToastContext";
 import { useClasses } from "../hooks/useClasses";
 
 export default function Classes() {

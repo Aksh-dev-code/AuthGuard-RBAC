@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Menu } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../features/auth/AuthContext";
 import { visibleLinks } from "../utils/navLinks";
 
 // Phones: the main sections live at the thumb, like WhatsApp / Telegram.

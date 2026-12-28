@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { ShieldCheck, Mail, LockKeyhole, User } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../AuthContext";
 
 export default function Register() {
   const { user, register } = useAuth();

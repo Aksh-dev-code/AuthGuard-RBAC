@@ -1,22 +1,22 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 
-import { useAuth } from "./context/AuthContext";
+import { useAuth } from "../features/auth/AuthContext";
 
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
-import Classes from "./pages/Classes";
-import ClassDetail from "./pages/ClassDetail";
-import Attendance from "./pages/Attendance";
-import Questions from "./pages/Questions";
-import Subjects from "./pages/Subjects";
-import Enrollment from "./pages/Enrollment";
-import Users from "./pages/Users";
-import Roles from "./pages/Roles";
-import Permissions from "./pages/Permissions";
+import Login from "../features/auth/pages/Login";
+import Register from "../features/auth/pages/Register";
+import Dashboard from "../features/dashboard/pages/Dashboard";
+import Classes from "../features/classes/pages/Classes";
+import ClassDetail from "../features/classes/pages/ClassDetail";
+import Attendance from "../features/attendance/pages/Attendance";
+import Questions from "../features/questions/pages/Questions";
+import Subjects from "../features/subjects/pages/Subjects";
+import Enrollment from "../features/classes/pages/Enrollment";
+import Users from "../features/users/pages/Users";
+import Roles from "../features/rbac/pages/Roles";
+import Permissions from "../features/rbac/pages/Permissions";
 
-import Layout from "./components/Layout";
-import ProtectedRoute from "./components/ProtectedRoute";
+import Layout from "./layout/Layout";
+import ProtectedRoute from "../features/auth/components/ProtectedRoute";
 
 export default function App() {
   const { user, loading } = useAuth();

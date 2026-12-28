@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { Search, UserMinus, UserPlus, Users } from "lucide-react";
-import api, { getErrorMessage } from "../api/client";
-import { useAuth } from "../context/AuthContext";
-import { useToast } from "../context/ToastContext";
-import { initials } from "../utils/labels";
-import { SkeletonList } from "./Skeleton";
-import EmptyState from "./EmptyState";
-import ErrorState from "./ErrorState";
+import api, { getErrorMessage } from "../../../shared/api/client";
+import { useAuth } from "../../auth/AuthContext";
+import { useToast } from "../../../shared/context/ToastContext";
+import { initials } from "../../../shared/utils/labels";
+import { SkeletonList } from "../../../shared/components/Skeleton";
+import EmptyState from "../../../shared/components/EmptyState";
+import ErrorState from "../../../shared/components/ErrorState";
 
 export default function ClassStudentsPanel({ classId }) {
   const { hasPermission } = useAuth();

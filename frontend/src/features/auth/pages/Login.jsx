@@ -16,7 +16,7 @@ import {
 
 import {
   useAuth,
-} from "../context/AuthContext";
+} from "../AuthContext";
 
 
 export default function Login() {

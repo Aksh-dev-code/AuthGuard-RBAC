@@ -1,18 +1,18 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Pencil, Trash2 } from "lucide-react";
-import api, { getErrorMessage } from "../api/client";
-import PageHeader from "../components/PageHeader";
+import api, { getErrorMessage } from "../../../shared/api/client";
+import PageHeader from "../../../shared/components/PageHeader";
 import ClassStudentsPanel from "../components/ClassStudentsPanel";
-import SubjectsPanel from "../components/SubjectsPanel";
-import AttendanceRoster from "../components/AttendanceRoster";
-import StudentHistory from "../components/StudentHistory";
-import QuestionsPanel from "../components/QuestionsPanel";
-import ConfirmModal from "../components/ConfirmModal";
-import ErrorState from "../components/ErrorState";
-import { Skeleton } from "../components/Skeleton";
-import { useAuth } from "../context/AuthContext";
-import { useToast } from "../context/ToastContext";
+import SubjectsPanel from "../../subjects/components/SubjectsPanel";
+import AttendanceRoster from "../../attendance/components/AttendanceRoster";
+import StudentHistory from "../../attendance/components/StudentHistory";
+import QuestionsPanel from "../../questions/components/QuestionsPanel";
+import ConfirmModal from "../../../shared/components/ConfirmModal";
+import ErrorState from "../../../shared/components/ErrorState";
+import { Skeleton } from "../../../shared/components/Skeleton";
+import { useAuth } from "../../auth/AuthContext";
+import { useToast } from "../../../shared/context/ToastContext";
 
 export default function ClassDetail() {
   const { classId } = useParams();

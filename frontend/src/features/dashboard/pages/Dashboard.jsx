@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertCircle, CheckCircle2, School } from "lucide-react";
-import api from "../api/client";
-import PageHeader from "../components/PageHeader";
+import api from "../../../shared/api/client";
+import PageHeader from "../../../shared/components/PageHeader";
 import ClassCard from "../../classes/components/ClassCard";
-import EmptyState from "../components/EmptyState";
-import ErrorState from "../components/ErrorState";
-import { SkeletonList } from "../components/Skeleton";
-import { useAuth } from "../context/AuthContext";
+import EmptyState from "../../../shared/components/EmptyState";
+import ErrorState from "../../../shared/components/ErrorState";
+import { SkeletonList } from "../../../shared/components/Skeleton";
+import { useAuth } from "../../auth/AuthContext";
 import { useClasses } from "../../classes/hooks/useClasses";
-import { formatDay } from "../utils/dates";
+import { formatDay } from "../../../shared/utils/dates";
 
 export default function Dashboard() {
   const { user, hasPermission } = useAuth();

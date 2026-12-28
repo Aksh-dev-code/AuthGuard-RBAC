@@ -1,6 +1,6 @@
 import { GraduationCap, LogOut } from "lucide-react";
 import { NavLink } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../features/auth/AuthContext";
 import { visibleLinks } from "../utils/navLinks";
 
 export default function Sidebar() {

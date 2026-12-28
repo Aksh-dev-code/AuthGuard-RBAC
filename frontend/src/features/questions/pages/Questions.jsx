@@ -1,11 +1,11 @@
 import { School } from "lucide-react";
-import PageHeader from "../components/PageHeader";
-import ClassPicker from "../../../components/ClassPicker";
+import PageHeader from "../../../shared/components/PageHeader";
+import ClassPicker from "../../classes/components/ClassPicker";
 import QuestionsPanel from "../components/QuestionsPanel";
-import EmptyState from "../components/EmptyState";
-import ErrorState from "../components/ErrorState";
-import { SkeletonList } from "../components/Skeleton";
-import { useClasses, useSelectedClass } from "../../../hooks/useClasses";
+import EmptyState from "../../../shared/components/EmptyState";
+import ErrorState from "../../../shared/components/ErrorState";
+import { SkeletonList } from "../../../shared/components/Skeleton";
+import { useClasses, useSelectedClass } from "../../classes/hooks/useClasses";
 
 export default function Questions() {
   const { classes, state, error, reload } = useClasses();

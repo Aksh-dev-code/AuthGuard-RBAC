@@ -1,13 +1,13 @@
 import { School } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
-import PageHeader from "../components/PageHeader";
+import PageHeader from "../../../shared/components/PageHeader";
 import AttendanceRoster from "../components/AttendanceRoster";
 import StudentHistory from "../components/StudentHistory";
-import ClassPicker from "../../../components/ClassPicker";
-import EmptyState from "../components/EmptyState";
-import ErrorState from "../components/ErrorState";
-import { SkeletonList } from "../components/Skeleton";
-import { useAuth } from "../context/AuthContext";
+import ClassPicker from "../../classes/components/ClassPicker";
+import EmptyState from "../../../shared/components/EmptyState";
+import ErrorState from "../../../shared/components/ErrorState";
+import { SkeletonList } from "../../../shared/components/Skeleton";
+import { useAuth } from "../../auth/AuthContext";
 import { useClasses, useSelectedClass } from "../../classes/hooks/useClasses";
 
 // Role-adaptive: student = own history | teacher = assigned classes | centre admin / super admin = all classes.

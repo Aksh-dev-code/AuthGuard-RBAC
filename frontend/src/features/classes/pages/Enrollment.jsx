@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { GraduationCap, Search } from "lucide-react";
-import api, { getErrorMessage } from "../api/client";
-import PageHeader from "../components/PageHeader";
-import EmptyState from "../components/EmptyState";
-import ErrorState from "../components/ErrorState";
-import { SkeletonList } from "../components/Skeleton";
-import { useAuth } from "../context/AuthContext";
-import { useToast } from "../context/ToastContext";
-import { initials } from "../utils/labels";
+import api, { getErrorMessage } from "../../../shared/api/client";
+import PageHeader from "../../../shared/components/PageHeader";
+import EmptyState from "../../../shared/components/EmptyState";
+import ErrorState from "../../../shared/components/ErrorState";
+import { SkeletonList } from "../../../shared/components/Skeleton";
+import { useAuth } from "../../auth/AuthContext";
+import { useToast } from "../../../shared/context/ToastContext";
+import { initials } from "../../../shared/utils/labels";
 
 // Every student with their class. Change the class right in the row: it saves immediately (with Undo).
 export default function Enrollment() {

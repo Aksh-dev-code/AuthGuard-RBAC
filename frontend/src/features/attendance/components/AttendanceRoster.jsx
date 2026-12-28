@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CalendarDays, CheckCheck, Search, Users } from "lucide-react";
-import api, { getErrorMessage } from "../api/client";
-import { useToast } from "../context/ToastContext";
-import { formatDay, formatTime, todayLocalISO } from "../utils/dates";
-import { initials } from "../utils/labels";
+import api, { getErrorMessage } from "../../../shared/api/client";
+import { useToast } from "../../../shared/context/ToastContext";
+import { formatDay, formatTime, todayLocalISO } from "../../../shared/utils/dates";
+import { initials } from "../../../shared/utils/labels";
 import StatusButtons, { StatusChip } from "./StatusButtons";
-import { SkeletonList } from "./Skeleton";
-import EmptyState from "./EmptyState";
-import ErrorState from "./ErrorState";
+import { SkeletonList } from "../../../shared/components/Skeleton";
+import EmptyState from "../../../shared/components/EmptyState";
+import ErrorState from "../../../shared/components/ErrorState";
 
 // One class, one day. Date defaults to TODAY (local time) - nothing to pick, no student dropdown.
 export default function AttendanceRoster({ classId }) {

@@ -1,7 +1,7 @@
 import { Bell, GraduationCap, LogOut, Search, UserCircle } from "lucide-react";
 
-import { useAuth } from "../context/AuthContext";
-import { rolesLabel } from "../utils/labels";
+import { useAuth } from "../../features/auth/AuthContext";
+import { rolesLabel } from "../../shared/utils/labels";
 
 export default function Header() {
   const { user, logout } = useAuth();

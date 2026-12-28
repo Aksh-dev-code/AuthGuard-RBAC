@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { Lock, MessageSquareText, Pencil, Search, Trash2 } from "lucide-react";
-import api, { getErrorMessage } from "../api/client";
-import { useToast } from "../context/ToastContext";
-import { formatDay } from "../utils/dates";
-import { SkeletonList } from "./Skeleton";
-import EmptyState from "./EmptyState";
-import ErrorState from "./ErrorState";
-import ConfirmModal from "./ConfirmModal";
+import api, { getErrorMessage } from "../../../shared/api/client";
+import { useToast } from "../../../shared/context/ToastContext";
+import { formatDay } from "../../../shared/utils/dates";
+import { SkeletonList } from "../../../shared/components/Skeleton";
+import EmptyState from "../../../shared/components/EmptyState";
+import ErrorState from "../../../shared/components/ErrorState";
+import ConfirmModal from "../../../shared/components/ConfirmModal";
 
 // Questions of ONE class. Teachers can add/edit/delete in THEIR subjects; students only read.
 export default function QuestionsPanel({ classId }) {
