@@ -1,8 +1,8 @@
 import { Outlet } from "react-router-dom";
 
-import Sidebar from "./Sidebar";
-import Header from "./Header";
-import BottomNav from "./BottomNav";
+import Sidebar from "../../components/Sidebar";
+import Header from "../../components/Header";
+import BottomNav from "../../components/BottomNav";
 
 export default function Layout() {
   return (

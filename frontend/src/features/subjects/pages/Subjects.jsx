@@ -1,11 +1,11 @@
 import { School } from "lucide-react";
 import PageHeader from "../components/PageHeader";
-import ClassPicker from "../components/ClassPicker";
+import ClassPicker from "../../../components/ClassPicker";
 import SubjectsPanel from "../components/SubjectsPanel";
 import EmptyState from "../components/EmptyState";
 import ErrorState from "../components/ErrorState";
 import { SkeletonList } from "../components/Skeleton";
-import { useClasses, useSelectedClass } from "../hooks/useClasses";
+import { useClasses, useSelectedClass } from "../../../hooks/useClasses";
 
 // Add subjects and assign teachers (this replaces the old teacher-to-student assignment page).
 export default function Subjects() {

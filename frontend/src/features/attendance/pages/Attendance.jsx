@@ -3,12 +3,12 @@ import { useSearchParams } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import AttendanceRoster from "../components/AttendanceRoster";
 import StudentHistory from "../components/StudentHistory";
-import ClassPicker from "../components/ClassPicker";
+import ClassPicker from "../../../components/ClassPicker";
 import EmptyState from "../components/EmptyState";
 import ErrorState from "../components/ErrorState";
 import { SkeletonList } from "../components/Skeleton";
 import { useAuth } from "../context/AuthContext";
-import { useClasses, useSelectedClass } from "../hooks/useClasses";
+import { useClasses, useSelectedClass } from "../../classes/hooks/useClasses";
 
 // Role-adaptive: student = own history | teacher = assigned classes | centre admin / super admin = all classes.
 export default function Attendance() {

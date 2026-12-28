@@ -3,12 +3,12 @@ import { Link } from "react-router-dom";
 import { AlertCircle, CheckCircle2, School } from "lucide-react";
 import api from "../api/client";
 import PageHeader from "../components/PageHeader";
-import ClassCard from "../components/ClassCard";
+import ClassCard from "../../classes/components/ClassCard";
 import EmptyState from "../components/EmptyState";
 import ErrorState from "../components/ErrorState";
 import { SkeletonList } from "../components/Skeleton";
 import { useAuth } from "../context/AuthContext";
-import { useClasses } from "../hooks/useClasses";
+import { useClasses } from "../../classes/hooks/useClasses";
 import { formatDay } from "../utils/dates";
 
 export default function Dashboard() {
