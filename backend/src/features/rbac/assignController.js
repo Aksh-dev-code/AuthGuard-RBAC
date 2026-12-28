@@ -1,4 +1,4 @@
-import prisma from "../../shared/db/config";
+import prisma from "../../shared/db/config.js";
 const assignPermissionToRole = async (req, res) => {
   try {
     const { roleId, permissionId } = req.body;

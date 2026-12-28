@@ -1,8 +1,8 @@
 import express from 'express';
-import { authMiddleware } from "../../shared/middleware/authMiddleware";
-import { checkPermission } from "../../shared/middleware/checkPermission";
-import { resolveQuestionScope } from "../questions/questionScope";
-import c from "../questions/questionController";
+import { authMiddleware } from "../../shared/middleware/authMiddleware.js";
+import { checkPermission } from "../../shared/middleware/checkPermission.js";
+import { resolveQuestionScope } from "../questions/questionScope.js";
+import * as c from "../questions/questionController.js";
 const router = express.Router();
 
 router.get("/", authMiddleware, resolveQuestionScope, c.listQuestions);

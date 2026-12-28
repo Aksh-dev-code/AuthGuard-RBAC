@@ -1,13 +1,13 @@
 // Assign role to user and permission to role
 import express from "express";
-import {authMiddleware} from '../../shared/middleware/authMiddleware';
-import { checkPermission } from "../../shared/middleware/checkPermission";
+import { authMiddleware } from "../../shared/middleware/authMiddleware.js";
+import { checkPermission } from "../../shared/middleware/checkPermission.js";
 import {
     assignRoleToUser,
     removeRoleFromUser,
     assignPermissionToRole,
     removePermissionFromRole,
-} from ('../rbac/assignController');
+} from '../rbac/assignController.js';
 
 const router = express.Router();
 

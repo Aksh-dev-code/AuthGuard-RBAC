@@ -1,7 +1,7 @@
 import express from 'express';
-import { authMiddleware } from '../../shared/middleware/authMiddleware';
-import { checkAnyPermission,checkPermission } from '../../shared/middleware/checkPermission';
-import c from '../classes/classController';
+import { authMiddleware } from '../../shared/middleware/authMiddleware.js';
+import { checkAnyPermission,checkPermission } from '../../shared/middleware/checkPermission.js';
+import * as c from '../classes/classController.js';
 
 const router = express.Router();
 const read = checkAnyPermission("classes:READ", "classes:READ_ASSIGNED", "classes:READ_OWN");

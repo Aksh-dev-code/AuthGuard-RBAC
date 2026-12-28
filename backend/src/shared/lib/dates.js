@@ -3,7 +3,7 @@
 // NOT in UTC, so marking attendance at 7 AM IST never lands on "yesterday".
 const TZ_OFFSET_MINUTES = Number(process.env.APP_TZ_OFFSET_MINUTES ?? 330);
 
-export const const todayISO = () =>
+export const todayISO = () =>
     new Date(Date.now() + TZ_OFFSET_MINUTES * 60000).toISOString().slice(0, 10);
 
 export const isISODate = (value) =>

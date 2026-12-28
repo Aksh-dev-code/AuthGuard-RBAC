@@ -1,12 +1,12 @@
 import express from 'express';
-import { authMiddleware } from '../../shared/middleware/authMiddleware';
-import { checkPermission } from '../../shared/middleware/checkPermission';
+import { authMiddleware } from '../../shared/middleware/authMiddleware.js';
+import { checkPermission } from '../../shared/middleware/checkPermission.js';
 import {
     getUsersController,
     getUserByIdController,
     updateUserController,
     deleteUserController,
-} from ('../users/userController');
+} from '../users/userController.js';
 
 const router = express.Router();
 

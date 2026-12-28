@@ -1,4 +1,4 @@
-import prisma from "../../shared/db/config";
+import prisma from "../../shared/db/config.js";
 const SAFE_USER_SELECT = {
     id: true,
     name: true,

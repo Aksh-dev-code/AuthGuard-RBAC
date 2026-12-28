@@ -1,6 +1,6 @@
 import express from 'express';
 import {authMiddleware} from '../../shared/middleware/authMiddleware.js';
-import { checkAnyPermission } from '../../shared/middleware/checkPermission.js';
+import { checkPermission } from '../../shared/middleware/checkPermission.js';
 import {
     createPermissionController,
     getPermissionController,

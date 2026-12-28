@@ -1,5 +1,5 @@
-import prisma from "../../shared/db/config";
-import { toInt } from "../../shared/lib/access";
+import prisma from "../../shared/db/config.js";
+import { toInt } from "../../shared/lib/access.js";
 
 const fail = (res, code, message) => res.status(code).json({ success: false, message });
 

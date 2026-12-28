@@ -44,3 +44,4 @@ export const authMiddleware = async (req, res, next) => {
         res.status(500).json({ success: false, message: 'Server error' });
     }
 };
+// export {authMiddleware} ;

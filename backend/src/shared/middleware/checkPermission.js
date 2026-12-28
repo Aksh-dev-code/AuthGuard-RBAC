@@ -1,4 +1,3 @@
-
 import { getAccess} from '../lib/access.js'
 
 // Check a single permission
@@ -40,3 +39,5 @@ export const checkAnyPermission = (...names) => (req, res, next) => {
         message: "Access denied"
     });
 };
+
+// export {checkAnyPermission} ;

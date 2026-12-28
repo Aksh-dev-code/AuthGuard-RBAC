@@ -1,5 +1,5 @@
-import prisma from "../../shared/db/config";
-import { getAccess,getStudentClassId,getTeacherAssignments } from "../../shared/lib/access";
+import prisma from "../../shared/db/config.js";
+import { getAccess,getStudentClassId,getTeacherAssignments } from "../../shared/lib/access.js";
 
 // Attaches req.questionScope:
 //   { type: "all" }                              questions:READ (centre admin, super admin)

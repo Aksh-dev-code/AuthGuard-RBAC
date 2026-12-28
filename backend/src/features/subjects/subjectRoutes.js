@@ -1,7 +1,7 @@
 import express from 'express';
-import { authMiddleware } from '../../shared/middleware/authMiddleware';
-import { checkPermission } from '../../shared/middleware/checkPermission';
-import c from '../subjects/subjectController';
+import { authMiddleware } from '../../shared/middleware/authMiddleware.js';
+import { checkPermission } from '../../shared/middleware/checkPermission.js';
+import * as c from '../subjects/subjectController.js';
 
 const router = express.Router();
 
